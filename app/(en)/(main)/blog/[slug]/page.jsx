@@ -3,8 +3,9 @@ import "./styles.css";
 import { HEADER_HTML, DRAWER_HTML, FOOTER_HTML } from "@/components/chrome";
 import ArticleScripts from "@/components/ArticleScripts";
 import { getArticleBySlug, getAllArticles, getFaqs, getInternalOk, getUploadFiles } from "@/lib/articles";
-import { postMetadata } from "@/lib/blog-seo";
-import { SITE } from "@/lib/seo";
+import { postMetadata, postUrl, buildPostDescription } from "@/lib/blog-seo";
+import { SITE, ORG_ID } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import {
   buildToc,
   fixArticleHtml,
@@ -93,6 +94,7 @@ export default async function ArticlePage({ params }) {
 
   return (
     <>
+      <JsonLd data={blogPostingSchema(article, cover)} />
       {/* HERO (cover + shared nav + article title) */}
       <section className="c-hero">
         <img
@@ -194,6 +196,43 @@ export default async function ArticlePage({ params }) {
       <ArticleScripts />
     </>
   );
+}
+
+/**
+ * BlogPosting structured data. Every field comes from the row; anything the row
+ * lacks is left out rather than invented. A named author becomes a Person; an
+ * empty or generic one ("admin", "Adhiroha") is credited to the school.
+ */
+function blogPostingSchema(article, cover) {
+  const iso = (d) => {
+    if (!d) return undefined;
+    const t = new Date(d);
+    return Number.isNaN(t.getTime()) ? undefined : t.toISOString();
+  };
+  const published = iso(article.published_date);
+  const modified = iso(article.modified_date) || published;
+  const url = postUrl(article.slug);
+  const image = cover ? (/^https?:/i.test(cover) ? cover : `${SITE}${cover}`) : undefined;
+  const name = String(article.author || "").trim();
+  const author =
+    name && !/^(admin|adhiroha.*)$/i.test(name) ? { "@type": "Person", name } : { "@id": ORG_ID };
+  const description = buildPostDescription(article);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    mainEntityOfPage: url,
+    url,
+    headline: String(article.title || "").slice(0, 110),
+    ...(description ? { description } : {}),
+    ...(image ? { image: [image] } : {}),
+    ...(published ? { datePublished: published } : {}),
+    ...(modified ? { dateModified: modified } : {}),
+    ...(article.a_cat ? { articleSection: article.a_cat } : {}),
+    inLanguage: "en",
+    author,
+    publisher: { "@id": ORG_ID },
+  };
 }
 
 function escapeHtml(s) {

@@ -71,7 +71,10 @@ function staticRoutes() {
   };
 
   walk(root, "/");
-  return [...new Set(found)].sort();
+  // The homepage is listed unconditionally. The live sitemap once came out
+  // without it (every other route present), and a sitemap that omits the
+  // single most important URL is worse than one that lists it twice.
+  return [...new Set(["/", ...found])].sort();
 }
 
 /** Every published article, at the /blog/<slug>/ URL the article route serves. */

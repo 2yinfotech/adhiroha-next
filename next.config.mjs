@@ -66,6 +66,14 @@ const nextConfig = {
         destination: "https://www.adhiroha.com/:path+/",
         statusCode: 301,
       },
+      // Two posts competed for the same bedtime-yoga query with near-identical
+      // content. The older, capitalised slug folds into the newer one. The slug
+      // is also dropped from the sitemap and listings (lib/blog-overrides.js).
+      {
+        source: "/blog/Evening-Bedtime",
+        destination: "/blog/evening-bedtime-yoga-practices-sleep/",
+        statusCode: 301,
+      },
       // Articles live at /blog/<slug>; send the bare /blog to the listing page.
       { source: "/blog", destination: "/blogs/", permanent: false },
       // The registration form used to be Registration.php on the old site, and
