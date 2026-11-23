@@ -19,16 +19,14 @@ import { Icon, GoogleMark } from "./icons";
 export const metadata = {
   title: "Yoga Teacher Training in Rishikesh, India | Adhiroha Yoga School",
   description:
-    "Yoga Alliance registered 200, 300 and 500 hour teacher training at a three-acre Rishikesh school. Ministry of Ayush accredited. Ask for the next available dates.",
+    "Yoga Alliance registered 200, 300 and 500 hour teacher training at a three-acre Rishikesh school. Ask for the next available dates.",
   alternates: { canonical: "/200-hour-yoga-teacher-training-rishikesh-apply/" },
 };
 
-/* Recognitions the school actually holds. The first three have logos on the
-   homepage; the Yoga Certification Board sits under the Ministry of Ayush and
-   is named on the course pages, so it is written rather than badged. */
+/* Recognitions the school actually holds. Never add a government
+   ministry or board here: the school has no such accreditation. */
 const CREDS = [
   ["/img/logo-yoga-alliance.webp", "Yoga Alliance, USA", "RYS 200 · 300 · 500, since 2019"],
-  ["/img/logo-ministry-of-ayush.webp", "Ministry of Ayush", "Government of India"],
   ["/img/logo-uttarakhand-tourism.webp", "Uttarakhand Tourism", "Acknowledged by the state"],
 ];
 
@@ -90,7 +88,7 @@ const COMPARE = [
   ["Who teaches each subject", "A separate Yoga Acharya per subject, 10–20 years each", "Often one or two teachers covering everything"],
   ["Where you practise", "Our own three-acre campus and sprung-floor shala", "Frequently a rented hall or a hotel floor"],
   ["Where you sleep", "On campus, a walk from the shala", "Sometimes a guesthouse across town"],
-  ["What is recognised", "Yoga Alliance RYS and Ministry of Ayush accreditation", "Yoga Alliance registration alone is common"],
+  ["What is recognised", "Yoga Alliance RYS at all three levels, 200, 300 and 500", "Often registered at RYS 200 only"],
   ["Food", "Three sattvic vegetarian meals a day, included", "Often a fixed allowance or eat-out"],
   ["Getting there", "Dehradun airport pickup included", "Usually arranged and paid for by you"],
   ["Beyond the mat", "Ganga aarti, kirtan, sound healing, two guided excursions", "Usually charged as extras, if offered"],
@@ -132,7 +130,7 @@ const FAQ = [
   ["Where do I fly to?",
    "Dehradun is the nearest airport and our pickup is waiting there. Delhi is about 250 km away if the fare works out better for you."],
   ["Is the certificate recognised outside India?",
-   "Yes. Adhiroha is a Registered Yoga School with Yoga Alliance and accredited by the Yoga Certification Board under the Ministry of Ayush. You leave with one certificate carrying both, which is what a studio anywhere will want to see."],
+   "Yes. Adhiroha is a Registered Yoga School with Yoga Alliance. You leave with one certificate that lets you register as an RYT, which is what a studio anywhere will want to see."],
   ["When do batches run, and how do I hold a place?",
    "Every month, from the 1st to the 24th, arriving on the 30th or 31st of the month before. A registration fee reserves your seat and comes off the total; the balance is paid when you arrive."],
   ["Can I do the 300 hour if I trained somewhere else?",
@@ -143,7 +141,7 @@ const MODAL = {
   label: "Ask about the fees and details",
   sub: "Tell us where to write and we will send the fee, the dates still open and anything else you want to know — usually the same day.",
   points: [
-    { icon: <Icon name="seal" />, text: "Yoga Alliance registered · Ministry of Ayush accredited" },
+    { icon: <Icon name="seal" />, text: "Yoga Alliance registered · RYS 200, 300, 500" },
     { icon: <Icon name="ashram" />, text: "Our own three-acre campus, not a rented hall" },
     { icon: <Icon name="bowl" />, text: "Room, three meals a day and airport pickup included" },
     { icon: <Icon name="teacher" />, text: "A separate Acharya for every subject" },
@@ -170,7 +168,7 @@ export default function Page() {
           </h1>
           <p className="lp-lede">
             200, 300 and 500 hour trainings on our own three-acre campus above the river.
-            Yoga Alliance registered, Ministry of Ayush accredited, and taught by Acharyas
+            Yoga Alliance registered, and taught by Acharyas
             who have given their lives to this.
           </p>
 
@@ -198,7 +196,7 @@ export default function Page() {
       {/* ═══════════ CREDENTIALS ═══════════ */}
       <section className="lp-creds">
         <div className="lp-in">
-          <p className="lp-creds-lead">Registered, accredited and acknowledged</p>
+          <p className="lp-creds-lead">Registered and acknowledged</p>
           <ul className="lp-cred-row">
             {CREDS.map(([src, name, sub]) => (
               <li key={name}>
@@ -206,10 +204,6 @@ export default function Page() {
                 <span><b>{name}</b><em>{sub}</em></span>
               </li>
             ))}
-            <li className="lp-cred-text">
-              <span className="lp-cred-seal"><Icon name="seal" /></span>
-              <span><b>Yoga Certification Board</b><em>Accredited under the Ministry of Ayush</em></span>
-            </li>
           </ul>
         </div>
       </section>

@@ -324,7 +324,7 @@ export const INCLUDED = [
   "An outdoor practice on the Ganga ghat, and a sound healing session",
   "Two guided excursions and a kirtan ceremony each batch",
   "Unlimited high-speed WiFi across the ashram",
-  "Your certificate, with both recognitions on it",
+  "Your Adhiroha certificate, which lets you register with Yoga Alliance",
 ];
 
 export const NOT_INCLUDED = [
@@ -338,7 +338,7 @@ export const WHY_INDIA = [
   ["Lineage", "You learn yoga in the country it came from", "Asana, pranayama, philosophy and mantra are taught here as one tradition rather than as a fitness format, by teachers who grew up around it. Chanting, ritual and Sanskrit are part of ordinary life outside the shala too."],
   ["Immersion", "You live the practice for weeks", "On a yoga course in India, practice, study, meals and sleep all happen in one place. With no commute and no work shift between the morning asana and the evening meditation, the training gets your full attention."],
   ["Value", "Your fee goes further", "With a lower cost of living, a full course in India with your room and food included often costs less than the tuition alone on a studio training in Europe or North America."],
-  ["Recognition", "The credential travels with you", "A Yoga Alliance registered course counts wherever you go next. Complete one at Adhiroha and you can register as an RYT, with the recognition of India's own Ministry of Ayush on the same certificate."],
+  ["Recognition", "The credential travels with you", "A Yoga Alliance registered course counts wherever you go next. Complete one at Adhiroha and you can register as an RYT."],
 ];
 
 export const PLACES = [
@@ -361,15 +361,14 @@ export const CHOOSE = [
 
 export const FAQS = [
   ["How much does yoga teacher training cost in India?", "It varies widely, from a few hundred euros to more than €3000, depending on the school and on what the fee includes. At Adhiroha the all-inclusive fee is €1275 for the 200 hour, €1500 for the 300 hour and €2790 for the 500 hour in triple sharing, with your room, three meals a day, training materials, excursions, airport pickup from Dehradun and your certificate included. A single private room is €2500, €3000 and €5500 for the same three courses."],
-  ["What is the best yoga teacher training in India?", "The best course is the one registered at the level you need, taught by experienced teachers, with strong recent reviews and a fee that shows everything it includes. Adhiroha is a Registered Yoga School with Yoga Alliance at all three levels, recognised by the Ministry of Ayush, and rated 4.9 on Google, 4.5 on Yoga Alliance and 4.3 on Tripadvisor."],
+  ["What is the best yoga teacher training in India?", "The best course is the one registered at the level you need, taught by experienced teachers, with strong recent reviews and a fee that shows everything it includes. Adhiroha is a Registered Yoga School with Yoga Alliance at all three levels, and is rated 4.9 on Google, 4.5 on Yoga Alliance and 4.3 on Tripadvisor."],
   ["Which level should I book?", "If you have never trained before, book the 200 hour — it is the foundation everything else rests on. If you already hold a 200 hour certificate, book the 300. If you want the whole path in one journey and can give it two months, book the 500, which has no prerequisite at all."],
   ["Is there a 500 hour yoga teacher training in India?", "Yes. Adhiroha runs a 500 hour yoga teacher training in Rishikesh, a 60-day course with no prerequisite that combines the foundation and the advanced level and leads to RYT 500."],
-  ["Is the certificate recognised by the Government of India?", "Yes. Adhiroha is accredited by the Yoga Certification Board under the Ministry of Ayush, Government of India, and your certificate carries that recognition alongside Yoga Alliance registration at your level."],
   ["Do I need a visa for yoga teacher training in India?", "Most international students need one, and most apply for the Indian Tourist e-Visa. Once you register, we send the admission documents for your application. Please check the current rules for your passport before you book flights."],
   ["Is India safe for a solo female traveller on a yoga course?", "Many of our students are women who travel to India alone. A driver meets you at Dehradun Airport, the campus is walled and under CCTV with the gate closed by 21:00, shared rooms are allotted by gender, and support staff can be reached at any hour."],
   ["Where in India is Adhiroha?", "In Upper Tapovan, Rishikesh, in the state of Uttarakhand in northern India. The nearest airport is Jolly Grant in Dehradun, and pickup from there is included in your fee."],
   ["Do I need to be flexible or experienced?", "No. What the course asks for is willingness, not flexibility or youth. Most people on any given batch are new to it, and the 200 hour assumes no prior teaching experience whatsoever."],
-  ["What certificate do I actually receive?", "One certificate, issued by Adhiroha, carrying both recognitions: accreditation by the Yoga Certification Board under the Ministry of Ayush, and Yoga Alliance registration at your level. It never expires."],
+  ["What certificate do I actually receive?", "One certificate, issued by Adhiroha. It never expires, and with it you can register with Yoga Alliance at your level."],
   ["Is Adhiroha registered with Yoga Alliance?", "Yes. Adhiroha is a Registered Yoga School with Yoga Alliance at all three levels — RYS 200, RYS 300 and RYS 500 — so a course completed here makes you eligible to register as an RYT at the level you trained."],
   ["Is there an age limit?", "You need to be eighteen or older, and there is no upper limit. Students range from their late teens well into their sixties and beyond."],
   ["Can I do the 300 hour if I trained somewhere else?", "Yes. A completed 200 hour training from any school qualifies you. Bring the certificate with you."],

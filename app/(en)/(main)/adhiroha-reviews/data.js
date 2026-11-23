@@ -71,7 +71,7 @@ export const THEMES = [
 
 // [question, answer]
 export const FAQS = [
-  ["Is Adhiroha Yoga School legit?", "Yes. Adhiroha is a Registered Yoga School with Yoga Alliance at all three levels, RYS 200, 300 and 500, and is accredited by the Yoga Certification Board under India's Ministry of Ayush. More than 3,000 students from over 70 countries have trained here, and the school holds a 4.9 rating from more than 390 reviews on Google."],
+  ["Is Adhiroha Yoga School legit?", "Yes. Adhiroha is a Registered Yoga School with Yoga Alliance at all three levels, RYS 200, 300 and 500. More than 3,000 students from over 70 countries have trained here, and the school holds a 4.9 rating from more than 390 reviews on Google."],
   ["Where can I read all the reviews of Adhiroha?", "On the school's Google profile, which has more than 390 reviews and a 4.9 average; on its Yoga Alliance school listing, which has 20 reviews from graduates; and on Tripadvisor. The student review videos are all on the Adhiroha YouTube channel."],
   ["What do students say about the teachers?", "The point that comes up most is patience. Students describe teachers who explain properly, answer every question and stay until it is understood, across asana, philosophy, anatomy and chanting."],
   ["What do reviews say about the food and rooms?", "Meals are sattvic and vegetarian, freshly cooked and different every day, and one student who is not vegetarian wrote that it was never an issue. Rooms are shared or double, and reviews describe them as clean, spacious and comfortable."],

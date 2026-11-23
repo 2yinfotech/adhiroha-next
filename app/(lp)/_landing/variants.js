@@ -174,13 +174,13 @@ const RAW = {
     source: "Yoga Certification India",
     title: "Yoga Instructor Certification in India | Yoga Alliance RYS | Adhiroha",
     description:
-      "Yoga instructor certification in India at a Yoga Alliance registered school: RYS 200, 300 and 500 courses in Rishikesh, recognised by the Ministry of Ayush.",
+      "Yoga instructor certification in India at a Yoga Alliance registered school: RYS 200, 300 and 500 courses in Rishikesh, with stay and meals.",
     h1: "Yoga Instructor Certification in", h1Place: "India",
     bullet1: "Yoga Alliance Registered School · RYS 200, 300, 500",
-    bullet2: "Recognised by the Ministry of Ayush",
+    bullet2: "Stay and Sattvic Meals Included",
     coursesHeading: "Yoga Certification Courses in India",
     coursesIntro:
-      "Yoga instructor certification in India that counts at home: Adhiroha is registered with Yoga Alliance at RYS 200, 300 and 500 and recognised by India&rsquo;s Ministry of Ayush, so your yoga certification is recognised internationally.",
+      "Yoga instructor certification in India that counts at home: Adhiroha is registered with Yoga Alliance at RYS 200, 300 and 500, so your yoga certification is recognised internationally.",
     whyTail: "Yoga School in India",
     whyIntro:
       "A certificate that counts when you get home, from a Yoga Alliance registered school in Rishikesh",

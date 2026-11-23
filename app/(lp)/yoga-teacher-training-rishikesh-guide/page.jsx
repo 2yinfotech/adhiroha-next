@@ -28,7 +28,7 @@ const INSIDE = [
   ["A real daily schedule", "What 5:45 to 21:30 actually looks like, from shatkarma to the evening meditation."],
   ["Where you sleep and eat", "Room options, the three sattvic meals a day, and everything provided at the school."],
   ["Upcoming batch dates", "Which months still have places, and how far ahead people usually book."],
-  ["What the certificate is", "One Adhiroha certificate carrying both Yoga Alliance registration and Ministry of Ayush accreditation."],
+  ["What the certificate is", "One Adhiroha certificate, which lets you register with Yoga Alliance as an RYT."],
   ["What to pack and expect", "Visa notes, airport pickup, the weather month by month, and what the first day feels like."],
 ];
 
@@ -63,13 +63,13 @@ const WHY = [
     p: "You are taught by acharyas with 7 to 20 years behind them, in groups small enough that your alignment actually gets corrected." },
   { img: "/gallery/ashram/ashram-002.webp", h: "A live-in school, not a hotel", tag: "The setting", chips: ["Upper Tapovan", "20,000+ sq ft", "Forest and river"],
     p: "Teachers and students live on the same grounds in Upper Tapovan, a kilometre above the noise of the town." },
-  { img: "/img/yoga-training-certification.webp", h: "A credential that travels", tag: "The certificate", chips: ["RYS 200 / 300 / 500", "Ministry of Ayush", "Never expires"],
-    p: "Adhiroha is a Registered Yoga School with Yoga Alliance at all three levels, and accredited by the Yoga Certification Board under the Ministry of Ayush." },
+  { img: "/img/yoga-training-certification.webp", h: "A credential that travels", tag: "The certificate", chips: ["RYS 200 / 300 / 500", "Never expires"],
+    p: "Adhiroha is a Registered Yoga School with Yoga Alliance at all three levels, RYS 200, 300 and 500." },
   { img: "/gallery/dinning/dinning-002.webp", h: "Three sattvic meals a day", tag: "The food", chips: ["Satvik & Ayurvedic", "Organic", "Fresh daily"],
     p: "Cooked fresh in the school kitchen, different every day, and included from the moment you arrive." },
   { img: "/gallery/excursion/excursion-009.webp", h: "Excursions that are part of it", tag: "Beyond the mat", chips: ["Waterfall", "Temples", "Ganga aarti"],
     p: "Waterfalls, temples, the evening Ganga aarti. Not add-ons sold separately, but part of the course." },
-  { img: "/gallery/certification/certification-004.webp", h: "A qualification that never expires", tag: "For good", chips: ["No renewal fee", "No expiry", "Yours to keep"],
+  { img: "/gallery/certification/certification-001.webp", h: "A qualification that never expires", tag: "For good", chips: ["No renewal fee", "No expiry", "Yours to keep"],
     p: "Meet the attendance requirement and the certificate is yours for good, with no renewal fee and no expiry date." },
 ];
 
@@ -146,7 +146,6 @@ export default function Page() {
           <div className="lp-stat"><b>20,000+</b><span>sq ft campus</span></div>
           <div className="lp-orgs">
             <img src="/img/logo-yoga-alliance.webp" alt="Yoga Alliance" width="200" height="200" loading="lazy" decoding="async" />
-            <img src="/img/logo-ministry-of-ayush.webp" alt="Ministry of Ayush" width="200" height="200" loading="lazy" decoding="async" />
           </div>
         </div>
       </section>
@@ -179,7 +178,7 @@ export default function Page() {
                    width="1500" height="1000" loading="lazy" decoding="async" />
             </figure>
             <figure className="lp-figure lp-figure-sm">
-              <img src="/gallery/certification/certification-004.webp"
+              <img src="/gallery/certification/certification-001.webp"
                    alt="A graduate receiving the Adhiroha teacher training certificate"
                    width="1400" height="933" loading="lazy" decoding="async" />
             </figure>
@@ -345,15 +344,12 @@ export default function Page() {
             <Kicker>What you earn</Kicker>
             <h2>One certificate, recognised worldwide</h2>
             <p className="lp-lead">
-              Adhiroha is a Registered Yoga School with Yoga Alliance at all three levels, and
-              accredited by the Yoga Certification Board under the Ministry of Ayush. You leave
-              with a single Adhiroha certificate carrying both, and it never expires.
+              Adhiroha is a Registered Yoga School with Yoga Alliance at all three levels. You leave
+              with a single Adhiroha certificate, and it never expires.
             </p>
             <div className="lp-cert-marks">
               <div><img src="/img/logo-yoga-alliance.webp" alt="Yoga Alliance" width="200" height="200" loading="lazy" decoding="async" />
                 <span>Yoga Alliance<b>Register as an RYT</b></span></div>
-              <div><img src="/img/logo-ministry-of-ayush.webp" alt="Ministry of Ayush" width="200" height="200" loading="lazy" decoding="async" />
-                <span>Ministry of Ayush<b>Yoga Certification Board</b></span></div>
             </div>
           </div>
           <div className="lp-cert-badges">
@@ -461,7 +457,7 @@ export default function Page() {
       <footer className="lp-foot">
         <div className="lp-wrap">
           <p>Adhiroha Yoga School, Adhiroha Ashram, Upper Tapovan, Rishikesh, Uttarakhand 249137</p>
-          <p className="lp-foot-sm">Registered Yoga School with Yoga Alliance, USA · Accredited by the Yoga Certification Board, Ministry of Ayush, Government of India</p>
+          <p className="lp-foot-sm">Registered Yoga School with Yoga Alliance, USA</p>
         </div>
       </footer>
     </main>

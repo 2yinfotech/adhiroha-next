@@ -199,7 +199,7 @@ function CourseSection({ lv, index }) {
               <div className="tp-row"><dt>Course runs</dt><dd>{L.span}</dd></div>
               <div className="tp-row"><dt>Level</dt><dd>{L.level}</dd></div>
               <div className="tp-row"><dt>Styles</dt><dd>Hatha, Ashtanga vinyasa, Yin, alignment</dd></div>
-              <div className="tp-row"><dt>Certificate</dt><dd>{L.credential} + Ministry of Ayush</dd></div>
+              <div className="tp-row"><dt>Certificate</dt><dd>{L.credential}</dd></div>
             </dl>
 
             <div className="tp-split">
@@ -813,11 +813,10 @@ export default function Page() {
           <div className="tp-wrap">
             <div className="tp-head reveal">
               <span className="tp-eyebrow">What you earn</span>
-              <h2 className="tp-h2 wide">One certificate: Yoga Alliance and India&rsquo;s Ministry of Ayush</h2>
+              <h2 className="tp-h2 wide">One certificate, from a Yoga Alliance registered school</h2>
               <p className="tp-p">
-                Adhiroha is a Registered Yoga School with Yoga Alliance at all three levels, and
-                accredited by the Yoga Certification Board under the Ministry of Ayush, Government of India. Finish your
-                course and you leave with a single certificate carrying both, which is all a studio in
+                Adhiroha is a Registered Yoga School with Yoga Alliance at all three levels. Finish your
+                course and you leave with a single certificate, which is all a studio in
                 Berlin, a gym in Melbourne or a retreat in Costa Rica needs to see. To receive it you
                 need a minimum of 90% attendance and a genuine effort through the final assessment.
                 Meet that and the qualification is yours for good, with no renewal fee and no expiry.
@@ -834,10 +833,6 @@ export default function Page() {
               ))}
             </div>
             <div className="tp-cert-marks reveal">
-              <span>
-                <img src="/img/logo-ministry-of-ayush.webp" alt="Ministry of Ayush" width="200" height="200" loading="lazy" />
-                Ministry of Ayush · Yoga Certification Board
-              </span>
               <a href="https://app.yogaalliance.org/schoolpublicprofile?id=0013g000002pk6NAAQ&amp;sid=0013g000002npW5AAI&amp;name=Adhiroha" target="_blank" rel="noopener">
                 <img src="/img/logo-yoga-alliance.webp" alt="Yoga Alliance" width="200" height="200" loading="lazy" />
                 Verify Adhiroha on the Yoga Alliance register
@@ -1069,7 +1064,7 @@ export default function Page() {
               </li>
               <li className="rl-card">
                 <a className="rl-link" href="/about-us/">Why Adhiroha Is the Best Yoga School in Rishikesh</a>
-                <p className="rl-note">The founder&rsquo;s letter, the accreditations, and what the school is actually like.</p>
+                <p className="rl-note">The founder&rsquo;s letter, the registration, and what the school is actually like.</p>
               </li>
             </ul>
           </div>

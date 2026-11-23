@@ -11,20 +11,20 @@ const EN = "/sound-healing-ttc-rishikesh/";
 
 export const metadata = {
   title: "Klangheilung-Ausbildung in Rishikesh | Adhiroha",
-  description: "6-tägige Klangheilung- & Therapie-Ausbildung in Rishikesh. Tibetische Klangschalen, Gongs und vedische Klangwissenschaft, akkreditiert vom Ministry of Ayush.",
+  description: "6-tägige Klangheilung- & Therapie-Ausbildung in Rishikesh. Tibetische Klangschalen, Gongs und vedische Klangwissenschaft.",
   alternates: {
     canonical: DE,
     languages: hreflangFor(EN),
   },
   openGraph: {
     type: "website", siteName: "Adhiroha Yoga School", locale: "de_DE", url: `${SITE}${DE}`,
-    title: "Klangheilung-Ausbildung in Rishikesh | Adhiroha", description: "6-tägige Klangheilung- & Therapie-Ausbildung in Rishikesh. Tibetische Klangschalen, Gongs und vedische Klangwissenschaft, akkreditiert vom Ministry of Ayush.",
+    title: "Klangheilung-Ausbildung in Rishikesh | Adhiroha", description: "6-tägige Klangheilung- & Therapie-Ausbildung in Rishikesh. Tibetische Klangschalen, Gongs und vedische Klangwissenschaft.",
     images: [{ url: "/img/adhiroha-og.jpg", width: 1200, height: 630, alt: "Adhiroha Yoga School" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Klangheilung-Ausbildung in Rishikesh | Adhiroha",
-    description: "6-tägige Klangheilung- & Therapie-Ausbildung in Rishikesh. Tibetische Klangschalen, Gongs und vedische Klangwissenschaft, akkreditiert vom Ministry of Ayush.",
+    description: "6-tägige Klangheilung- & Therapie-Ausbildung in Rishikesh. Tibetische Klangschalen, Gongs und vedische Klangwissenschaft.",
     images: ["/img/adhiroha-og.jpg"],
   },
 };

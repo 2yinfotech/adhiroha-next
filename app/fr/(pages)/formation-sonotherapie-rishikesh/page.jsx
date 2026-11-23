@@ -11,7 +11,7 @@ const EN = "/sound-healing-ttc-rishikesh/";
 
 export const metadata = {
   title: "Formation en sonothérapie à Rishikesh | Adhiroha",
-  description: "Formation de 6 jours en sonothérapie & soin par le son à Rishikesh. Bols tibétains, gongs et science védique du son, accréditée par le Ministry of Ayush.",
+  description: "Formation de 6 jours en sonothérapie & soin par le son à Rishikesh. Bols tibétains, gongs et science védique du son.",
   alternates: {
     canonical: FR,
     languages: hreflangFor(EN),
@@ -19,13 +19,13 @@ export const metadata = {
   openGraph: {
     type: "website", siteName: "Adhiroha Yoga School", locale: "fr_FR", url: `${SITE}${FR}`,
     title: "Formation en sonothérapie à Rishikesh | Adhiroha",
-    description: "Formation de 6 jours en sonothérapie & soin par le son à Rishikesh. Bols tibétains, gongs et science védique du son, accréditée par le Ministry of Ayush.",
+    description: "Formation de 6 jours en sonothérapie & soin par le son à Rishikesh. Bols tibétains, gongs et science védique du son.",
     images: [{ url: "/img/adhiroha-og.jpg", width: 1200, height: 630, alt: "Adhiroha Yoga School" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Formation en sonothérapie à Rishikesh | Adhiroha",
-    description: "Formation de 6 jours en sonothérapie & soin par le son à Rishikesh. Bols tibétains, gongs et science védique du son, accréditée par le Ministry of Ayush.",
+    description: "Formation de 6 jours en sonothérapie & soin par le son à Rishikesh. Bols tibétains, gongs et science védique du son.",
     images: ["/img/adhiroha-og.jpg"],
   },
 };
