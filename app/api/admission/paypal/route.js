@@ -86,7 +86,7 @@ export async function POST(request) {
     const bookingIds = (Array.isArray(body.bookingIds) ? body.bookingIds : []).filter(Boolean);
     try {
       await markBookingsPaid(bookingIds, {
-        paid: captured.amount, method: "Paypal", receipt: captured.id, status: "confirmed",
+        course: body.course,
         acco, balance: fees.balance / numStudents,
       });
     } catch (e) { /* paid already; a DB hiccup must not fail the user */ }
@@ -114,9 +114,10 @@ export async function POST(request) {
       await sendAdmissionMail({
         students, course: body.course, batch, acco, room,
         fees, addOns: fees.addOns, stage: "paid",
+        payment: { method: "PayPal", amount: captured.amount, id: captured.id },
       }).catch(() => null);
       for (const s of students) {
-        await sendStudentConfirmation({ student: s, course: body.course, batch, acco, fees }).catch(() => null);
+        await sendStudentConfirmation({ student: s, course: body.course, batch, acco }).catch(() => null);
       }
     });
 

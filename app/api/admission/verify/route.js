@@ -54,7 +54,7 @@ export async function POST(request) {
 
   try {
     await markBookingsPaid(bookingIds, {
-      paid, method: "Razorpay", receipt: razorpay_payment_id, status: "confirmed",
+      course,
       // No room here: whatever step 2 allocated is already on the row, and
       // markBookingsPaid only overwrites room_no when it is given one.
       acco, balance: fees ? fees.balance / numStudents : null,
@@ -86,9 +86,10 @@ export async function POST(request) {
       : "NOT ALLOCATED \u2014 no free room at the time of payment, please assign one by hand";
     await sendAdmissionMail({
       students, course, batch, acco, room, fees, addOns: fees?.addOns, stage: "paid",
+      payment: { method: "Razorpay", amount: paid, id: razorpay_payment_id },
     }).catch(() => null);
     for (const s of students) {
-      await sendStudentConfirmation({ student: s, course, batch, acco, fees }).catch(() => null);
+      await sendStudentConfirmation({ student: s, course, batch, acco }).catch(() => null);
     }
   });
 
