@@ -7,6 +7,7 @@ import { getAllArticles } from "@/lib/articles";
 import { fixAssetPath, formatDate } from "@/lib/article-render";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema, extractFaqs, faqSchema } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 export const dynamic = "force-dynamic";
 
@@ -94,7 +95,7 @@ export default async function Page() {
   return (
     <>
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: html }} />
+      <StaticHtml html={html} />
       <PageScripts code={scripts} />
     </>
   );

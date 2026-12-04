@@ -5,6 +5,7 @@ import scripts from "../../../(en)/(main)/safety-hygiene-in-rishikesh/scripts";
 import PageScripts from "@/components/PageScripts";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema, courseSchema, extractFaqs, faqSchema, SITE, hreflangFor } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 const FR = "/fr/securite-hygiene-rishikesh/";
 const EN = "/safety-hygiene-in-rishikesh/";
@@ -38,7 +39,7 @@ export default function Page() {
   return (
     <div lang="fr">
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <PageScripts code={scripts} />
     </div>
   );

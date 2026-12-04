@@ -5,6 +5,7 @@ import scripts from "../../../(en)/(main)/sound-healing-ttc-rishikesh/scripts";
 import PageScripts from "@/components/PageScripts";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema, courseSchema, extractFaqs, faqSchema, SITE, courseFacts, hreflangFor } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 const PL = "/pl/kurs-terapii-dzwiekiem-rishikesh/";
 const EN = "/sound-healing-ttc-rishikesh/";
@@ -48,7 +49,7 @@ export default function Page() {
   return (
     <div lang="pl">
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <PageScripts code={scripts} />
     </div>
   );

@@ -1,94 +1,25 @@
-"use client";
-
-import { useEffect } from "react";
+import { createHash } from "node:crypto";
+import PageScriptsClient from "@/components/PageScriptsClient";
+import { putStaticHtml } from "@/lib/static-html-store";
 
 /**
- * Runs a page's original page-specific inline JavaScript (the code that
- * followed the shared chrome preamble in the source file). The code is injected
- * as a real <script> element so it executes exactly as it did originally, then
- * removed on unmount. Page-specific DOM lives inside the page content, which the
- * router remounts on navigation, so re-running on mount rebinds to fresh nodes.
+ * Runs a page's original inline JavaScript once React has hydrated — see
+ * components/PageScriptsClient.jsx for how it is executed.
  *
- * Two SPA-navigation hazards are handled here:
- *   1. Some scripts (e.g. the Leaflet map init) defer their work to a
- *      `window 'load'` event, which only fires on a genuine full page load.
- *      When we arrive via client-side navigation the document is already
- *      "complete", so we dispatch a synthetic load to run that work.
- *   2. Those same `load` listeners would otherwise accumulate across
- *      navigations and re-run on every future dispatch. We capture the
- *      `load` listeners this script registers and remove them on unmount.
+ * The code used to travel as a prop, which put every page's script (27 KB on
+ * the homepage) in the React payload, JSON-escaped. Large scripts now ride in
+ * the HTML as an inert <script type="text/plain"> and only a key goes in the
+ * payload, the same hand-off components/StaticHtml.jsx uses for page markup.
  */
+const MIN_LENGTH = 1024;
+
 export default function PageScripts({ code }) {
-  useEffect(() => {
-    if (!code || !code.trim()) return;
-
-    // Capture every window listener the injected script registers (scroll,
-    // resize, load, …) so we can tear them down on unmount — otherwise they
-    // leak across client-side navigations.
-    const captured = [];
-    const originalAdd = window.addEventListener.bind(window);
-    window.addEventListener = function (type, listener, options) {
-      captured.push([type, listener, options]);
-      return originalAdd(type, listener, options);
-    };
-
-    const s = document.createElement("script");
-    s.textContent = code;
-    document.body.appendChild(s); // inline scripts execute synchronously here
-
-    // The original pages hide `.reveal` elements until their own
-    // IntersectionObserver marks them as visible. A browser without that API
-    // uses the pages' fallback to reveal everything, but React/Next hydration
-    // can still be adding the rest of the page when that fallback runs. Watch
-    // for those late nodes and reveal them as well, so a page can never remain
-    // blank below its hero in a non-supporting browser.
-    let revealObserver;
-    let revealFrame;
-    let revealTimer;
-    if (!("IntersectionObserver" in window)) {
-      document.documentElement.classList.add("reveal-fallback");
-
-      const reveal = (root) => {
-        if (root instanceof Element && root.matches(".reveal")) {
-          root.classList.add("in");
-        }
-        if (root instanceof Element || root instanceof Document) {
-          root.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
-        }
-      };
-
-      reveal(document);
-      revealObserver = new MutationObserver((records) => {
-        records.forEach((record) => record.addedNodes.forEach(reveal));
-      });
-      revealObserver.observe(document.body, { childList: true, subtree: true });
-
-      // Also sweep after the current render and after streamed page content
-      // settles; not every hydration update creates an observable element node.
-      revealFrame = window.requestAnimationFrame(() => reveal(document));
-      revealTimer = window.setTimeout(() => reveal(document), 500);
-    }
-
-    // Restore the real addEventListener immediately after execution.
-    window.addEventListener = originalAdd;
-
-    // If the page already finished loading (client-side navigation), the real
-    // 'load' event won't fire again — dispatch one so deferred init runs once.
-    if (document.readyState === "complete") {
-      window.dispatchEvent(new Event("load"));
-    }
-
-    return () => {
-      s.remove();
-      revealObserver?.disconnect();
-      if (revealFrame) window.cancelAnimationFrame(revealFrame);
-      if (revealTimer) window.clearTimeout(revealTimer);
-      document.documentElement.classList.remove("reveal-fallback");
-      captured.forEach(([type, listener, options]) =>
-        window.removeEventListener(type, listener, options)
-      );
-    };
-  }, [code]);
-
-  return null;
+  const source = code == null ? "" : String(code);
+  if (source.length < MIN_LENGTH) return <PageScriptsClient code={source} />;
+  // "</" would end the <script> element early. "<\/" means the same thing
+  // inside a JavaScript string or regex, which is the only place it occurs.
+  const safe = source.replace(/<\//g, "<\\/");
+  const key = createHash("sha256").update(safe).digest("base64url").slice(0, 16);
+  putStaticHtml(key, safe);
+  return <PageScriptsClient codeKey={key} />;
 }

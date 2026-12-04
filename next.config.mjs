@@ -134,12 +134,13 @@ const nextConfig = {
   // its own careful pass rather than a guess that breaks checkout.
   async headers() {
     return [
-      // RFC 8288 Link header for AI agents: the site summary (llms.txt) and a
-      // Markdown copy of this very page (app/api/markdown). Agent-readiness
-      // checkers look for it on the homepage.
+      // RFC 8288 Link header for AI agents: the site summary (llms.txt), a
+      // Markdown copy of this very page (app/api/markdown), and on the homepage
+      // the MCP server card and the sitemap. Agent-readiness checkers look for
+      // it on the homepage.
       {
         source: "/",
-        headers: [{ key: "Link", value: '</llms.txt>; rel="describedby"; type="text/plain", </api/markdown/?path=%2F>; rel="alternate"; type="text/markdown"' }],
+        headers: [{ key: "Link", value: '</llms.txt>; rel="describedby"; type="text/plain", </api/markdown/?path=%2F>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json", </sitemap.xml>; rel="sitemap"; type="application/xml"' }],
       },
       {
         source: "/:page((?!api/|_next/)[^.]*[^./])/",

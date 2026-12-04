@@ -6,6 +6,7 @@ import scripts from "../blog-300-vs-500-hour-yoga-teacher-training/scripts";
 import PageScripts from "@/components/PageScripts";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema, extractFaqs, faqSchema, SITE, ORG_ID } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 const URL = "/blog-200-hour-yoga-teacher-training-cost-rishikesh/";
 
@@ -37,7 +38,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <PageScripts code={scripts} />
     </>
   );

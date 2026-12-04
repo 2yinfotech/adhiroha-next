@@ -5,6 +5,7 @@ import scripts from "../../../(en)/(main)/privacy-policy/scripts";
 import PageScripts from "@/components/PageScripts";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema, courseSchema, extractFaqs, faqSchema, SITE, hreflangFor } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 const DE = "/de/datenschutz/";
 const EN = "/privacy-policy/";
@@ -37,7 +38,7 @@ export default function Page() {
   return (
     <div lang="de">
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <PageScripts code={scripts} />
     </div>
   );

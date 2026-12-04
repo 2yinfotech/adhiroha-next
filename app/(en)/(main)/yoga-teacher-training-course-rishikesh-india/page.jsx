@@ -41,6 +41,7 @@ import {
   ARC, CHOOSE, COURSE_URL, DAY, EXCURSIONS, FAQS, INCLUDED, LEVEL, LEVELS,
   MOSAIC, NOT_INCLUDED, PILLAR_STEP, PILLARS, PLACES, SPACES, TEACHERS, VIDEOS, VOICES, WHO, WHY_INDIA,
 } from "./data";
+import StaticHtml from "@/components/StaticHtml";
 
 const URL = "/yoga-teacher-training-course-rishikesh-india/";
 
@@ -281,8 +282,8 @@ export default function Page() {
             alt="Students on a yoga teacher training in India, practising in the open-sided shala at Adhiroha, Rishikesh"
             width="1600" height="1064" loading="eager" fetchPriority="high"
           />
-          <div dangerouslySetInnerHTML={{ __html: HEADER_HTML }} />
-          <div dangerouslySetInnerHTML={{ __html: DRAWER_HTML }} />
+          <StaticHtml html={HEADER_HTML} />
+          <StaticHtml html={DRAWER_HTML} />
 
           <div className="c-hero-inner">
             <div>
@@ -1071,7 +1072,7 @@ export default function Page() {
         </section>
       </div>
 
-      <div dangerouslySetInnerHTML={{ __html: FOOTER_HTML }} />
+      <StaticHtml html={FOOTER_HTML} />
       <SectionNav sections={sections} />
       <PageScripts code={scripts} />
     </>

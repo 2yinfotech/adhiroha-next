@@ -5,6 +5,7 @@ import scripts from "../../../(en)/(main)/soon-after-message/scripts";
 import PageScripts from "@/components/PageScripts";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema, extractFaqs, faqSchema, SITE, hreflangFor } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 const PT = "/pt/mensagens-de-ex-alunos/";
 const EN = "/soon-after-message/";
@@ -40,7 +41,7 @@ export default function Page() {
   return (
     <div lang="pt">
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <PageScripts code={scripts} />
     </div>
   );

@@ -14,6 +14,7 @@ import {
   formatDate,
 } from "@/lib/article-render";
 import { courseBoxHtml, withInlineCourseLink } from "@/lib/blog-course-links";
+import StaticHtml from "@/components/StaticHtml";
 
 // Articles come from the live database, so render per request (new/edited posts
 // appear immediately and no build-time DB connection is needed).
@@ -106,13 +107,13 @@ export default async function ArticlePage({ params }) {
           loading="eager"
           fetchPriority="high"
         />
-        <div dangerouslySetInnerHTML={{ __html: HEADER_HTML }} />
-        <div dangerouslySetInnerHTML={{ __html: DRAWER_HTML }} />
+        <StaticHtml html={HEADER_HTML} />
+        <StaticHtml html={DRAWER_HTML} />
         <div className="c-hero-inner art-hero">
           <div>
             <span className="kicker">Adhiroha Journal</span>
             <h1>{article.title}</h1>
-            <div className="art-meta" dangerouslySetInnerHTML={{ __html: heroMeta }} />
+            <StaticHtml html={heroMeta} className="art-meta" />
           </div>
         </div>
       </section>
@@ -132,7 +133,7 @@ export default async function ArticlePage({ params }) {
             {toc.length > 0 && (
               <aside className="toc reveal" id="toc">
                 <div className="toc-h">Contents</div>
-                <div className="toc-rail" dangerouslySetInnerHTML={{ __html: tocRail }} />
+                <StaticHtml html={tocRail} className="toc-rail" />
                 <div className="toc-cta">
                   <a href="/blogs/">All Articles</a>
                 </div>
@@ -140,9 +141,9 @@ export default async function ArticlePage({ params }) {
             )}
 
             <article className="art-body reveal">
-              {courseBox && <div dangerouslySetInnerHTML={{ __html: courseBox }} />}
-              <div dangerouslySetInnerHTML={{ __html: body }} />
-              <div dangerouslySetInnerHTML={{ __html: faqHtml }} />
+              {courseBox && <StaticHtml html={courseBox} />}
+              <StaticHtml html={body} />
+              <StaticHtml html={faqHtml} />
 
               {related.length > 0 && (
                 <section className="art-related">
@@ -192,7 +193,7 @@ export default async function ArticlePage({ params }) {
         </div>
       </section>
 
-      <div dangerouslySetInnerHTML={{ __html: FOOTER_HTML }} />
+      <StaticHtml html={FOOTER_HTML} />
       <ArticleScripts />
     </>
   );

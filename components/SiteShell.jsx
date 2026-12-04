@@ -11,6 +11,7 @@ import RegistrationDonePopup from "@/components/RegistrationDonePopup";
 import JsonLd from "@/components/JsonLd";
 import LeafletOnDemand from "@/components/LeafletOnDemand";
 import { graph, organizationSchema, websiteSchema } from "@/lib/seo";
+import { InlineScript } from "@/components/StaticHtml";
 
 // The document shell every root layout renders.
 //
@@ -295,14 +296,17 @@ export default function SiteShell({ lang, children }) {
         {/* The Google tag, base only. See components/GoogleAdsTag. */}
         <GoogleAdsTag />
         {/* Attach the contact-form submit handler immediately, before hydration. */}
-        <script dangerouslySetInnerHTML={{ __html: CONTACT_FORM_SCRIPT }} />
+        <InlineScript code={CONTACT_FORM_SCRIPT} />
         {/* Outbound WhatsApp clicks, the site's other conversion signal. */}
-        <script dangerouslySetInnerHTML={{ __html: WHATSAPP_CLICK_SCRIPT }} />
+        <InlineScript code={WHATSAPP_CLICK_SCRIPT} />
         {/* Header background / auto-hide, bound now rather than after hydration. */}
-        <script dangerouslySetInnerHTML={{ __html: HEADER_SCROLL_SCRIPT }} />
+        <InlineScript code={HEADER_SCROLL_SCRIPT} />
         <style dangerouslySetInnerHTML={{ __html: HEADER_FLOAT_CSS }} />
+        {/* Tools for in-browser AI agents (WebMCP), registered on parse rather
+            than after hydration. See components/WebMcpTools. */}
+        <WebMcpTools />
         {/* Clears Google's `_gl` from the address bar once the tag has read it. */}
-        <script dangerouslySetInnerHTML={{ __html: CLEAN_GL_SCRIPT }} />
+        <InlineScript code={CLEAN_GL_SCRIPT} />
       </head>
       <body>
         <GoogleTagManagerBody />
@@ -314,8 +318,6 @@ export default function SiteShell({ lang, children }) {
         <MetaPixel />
         {/* Trustpilot invitation script. Waits for cookie consent like Hotjar. */}
         <TrustpilotInvite />
-        {/* Read-only tools for in-browser AI agents (WebMCP). */}
-        <WebMcpTools />
         <ConsentBanner locale={lang} />
         {/* Arms itself only on the courses that are not currently running. */}
         <CourseEnquiryModal locale={lang} />

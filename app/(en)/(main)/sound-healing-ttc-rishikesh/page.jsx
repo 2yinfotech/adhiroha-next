@@ -5,6 +5,7 @@ import scripts from "./scripts";
 import PageScripts from "@/components/PageScripts";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema, courseSchema, extractFaqs, faqSchema, courseFacts, hreflangFor } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 export const metadata = withOpenGraph({
   title: "Sound Healing Teacher Training in Rishikesh | Adhiroha",
@@ -33,7 +34,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <PageScripts code={scripts} />
     </>
   );

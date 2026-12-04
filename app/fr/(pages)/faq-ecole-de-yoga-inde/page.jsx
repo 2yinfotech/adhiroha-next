@@ -5,6 +5,7 @@ import scripts from "../../../(en)/(main)/faqs-of-yoga-school-in-india/scripts";
 import PageScripts from "@/components/PageScripts";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema, extractFaqs, faqSchema, SITE, hreflangFor } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 const FR = "/fr/faq-ecole-de-yoga-inde/";
 const EN = "/faqs-of-yoga-school-in-india/";
@@ -41,7 +42,7 @@ export default function Page() {
   return (
     <div lang="fr">
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <PageScripts code={scripts} />
     </div>
   );

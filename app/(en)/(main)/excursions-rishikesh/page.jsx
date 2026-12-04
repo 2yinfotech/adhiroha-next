@@ -5,6 +5,7 @@ import scripts from "./scripts";
 import PageScripts from "@/components/PageScripts";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 // Split out of the 200/300/500 course pages, where this content was repeated
 // word for word on all three. The course pages now carry a short, course-
@@ -24,7 +25,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <PageScripts code={scripts} />
     </>
   );

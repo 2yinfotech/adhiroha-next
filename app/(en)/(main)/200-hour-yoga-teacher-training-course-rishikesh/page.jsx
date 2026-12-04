@@ -7,6 +7,7 @@ import PageScripts from "@/components/PageScripts";
 import SectionNav from "@/components/SectionNav";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema, courseSchema, extractFaqs, faqSchema, courseFacts, studentVideoSchemas, hreflangFor } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 // The batch table is rendered here, not by scripts.js after load, so the
 // dates are in the HTML. Revalidated daily so the months roll forward.
@@ -55,7 +56,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={pageSchema()} />
-      <div dangerouslySetInnerHTML={{ __html: renderedContent() }} />
+      <StaticHtml html={renderedContent()} />
       <SectionNav sections={sections} />
       <PageScripts code={scripts} />
     </>

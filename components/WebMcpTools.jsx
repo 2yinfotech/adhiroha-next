@@ -1,81 +1,72 @@
-"use client";
+import { CONTACT, PAGE_PATH_SCHEMA, SITE, TOOL_TEXT, courseList } from "@/lib/agent-data";
+import { InlineScript } from "@/components/StaticHtml";
 
-import { useEffect } from "react";
-
-// WebMCP: tools an in-browser AI agent can call instead of scraping the page
-// (navigator.modelContext, an early Chrome proposal). Read-only on purpose: an
-// agent can look courses and contact details up, but nothing here books,
-// submits or sends anything.
-//
-// Fees are left to the course pages, which are the only place they are kept;
-// copying them here would let the two drift apart. Start days mirror
-// COURSE_FACTS in lib/seo.js (not imported: it would ship the whole SEO module
-// to every visitor's browser).
-const COURSES = [
-  ["200 hour yoga teacher training", "/200-hour-yoga-teacher-training-course-rishikesh/", [1]],
-  ["300 hour yoga teacher training", "/300-hour-yoga-teacher-training-course-rishikesh/", [1]],
-  ["500 hour yoga teacher training", "/500-hour-yoga-teacher-training-course-rishikesh/", [1]],
-  ["Hatha & Yin teacher training", "/hatha-teacher-training-course-rishikesh/", [1]],
-  ["Ashtanga & Vinyasa teacher training", "/ashtanga-teacher-training-course-rishikesh/", [1]],
-  ["Pranayama & Meditation teacher training", "/pranayama-teacher-training-course-rishikesh/", [1]],
-  ["Sound Healing & Therapy teacher training", "/sound-healing-ttc-rishikesh/", [24]],
-  ["Sadhana Immersion Programme", "/sadhana-immersion-programme/", [1, 15]],
-];
-
-const SITE = "https://www.adhiroha.com";
-const ordinal = (d) => d + (d === 1 ? "st" : d === 2 ? "nd" : d === 3 ? "rd" : "th");
-const text = (value) => ({ content: [{ type: "text", text: JSON.stringify(value, null, 2) }] });
-
-const TOOLS = [
-  {
-    name: "list_courses",
-    description:
-      "List the courses offered by Adhiroha, a Yoga Alliance registered yoga school in Upper Tapovan, Rishikesh, India, with each course's page and the day of the month batches start. Fees and syllabus are on each course page.",
-    inputSchema: { type: "object", properties: {} },
-    execute: async () =>
-      text(
-        COURSES.map(([name, path, days]) => ({
-          name,
-          url: SITE + path,
-          batches_start: `${days.map(ordinal).join(" and ")} of every month`,
-        }))
-      ),
-  },
-  {
-    name: "get_contact_details",
-    description: "Get Adhiroha's address, phone, WhatsApp, email and the page for applying to a course.",
-    inputSchema: { type: "object", properties: {} },
-    execute: async () =>
-      text({
-        name: "Adhiroha",
-        address: "Adhiroha Yoga School, Adhiroha Ashram, Upper Tapovan, Rishikesh, Uttarakhand 249137, India",
-        phone: "+91 99990 48900",
-        whatsapp: "https://api.whatsapp.com/send?phone=919999048900",
-        email: "info@adhiroha.com",
-        apply: `${SITE}/student-admission-panel/`,
-        contact_page: `${SITE}/contact-us/`,
-      }),
-  },
-];
+/**
+ * WebMCP: tools an in-browser AI agent can call instead of scraping the page
+ * (navigator.modelContext). Read-only on purpose: an agent can look courses,
+ * contact details and page text up, but nothing here books or pays.
+ *
+ * This is a plain inline script in <head>, not a React effect. It used to
+ * register from useEffect, i.e. only after React had hydrated a several-hundred-
+ * kilobyte page, and agent-readiness checks that look for tools "on page load"
+ * found none. Now the tools exist as soon as the document starts parsing (and
+ * again on DOMContentLoaded / load, in case the agent's polyfill arrives late).
+ *
+ * The site's enquiry forms are also annotated for WebMCP's declarative API
+ * (`toolname` / `tooldescription`), which lets an agent fill one in for the
+ * visitor. Without `toolautosubmit` the browser asks the visitor before it is
+ * sent. Done here rather than in the 121 copies of the form markup.
+ */
+const SCRIPT = `
+(function(){
+  var SITE=${JSON.stringify(SITE)};
+  function text(v){return{content:[{type:'text',text:typeof v==='string'?v:JSON.stringify(v,null,2)}]};}
+  var COURSES=${JSON.stringify(courseList())};
+  var CONTACT=${JSON.stringify(CONTACT)};
+  var TOOLS=[
+    {name:'list_courses',description:${JSON.stringify(TOOL_TEXT.list_courses)},
+     inputSchema:{type:'object',properties:{}},annotations:{readOnlyHint:true},
+     execute:function(){return Promise.resolve(text(COURSES));}},
+    {name:'get_contact_details',description:${JSON.stringify(TOOL_TEXT.get_contact_details)},
+     inputSchema:{type:'object',properties:{}},annotations:{readOnlyHint:true},
+     execute:function(){return Promise.resolve(text(CONTACT));}},
+    {name:'get_page_markdown',description:${JSON.stringify(TOOL_TEXT.get_page_markdown)},
+     inputSchema:${JSON.stringify(PAGE_PATH_SCHEMA)},annotations:{readOnlyHint:true},
+     execute:function(a){
+       var p=(a&&a.path)||location.pathname||'/';
+       try{p=new URL(p,SITE).pathname;}catch(e){p='/';}
+       return fetch('/api/markdown/?path='+encodeURIComponent(p),{headers:{Accept:'text/markdown'}})
+         .then(function(r){return r.text().then(function(t){return r.ok?text(t):text('Error '+r.status+': '+t);});});
+     }}
+  ];
+  var registered=false;
+  function register(){
+    if(registered)return;
+    var mc=navigator.modelContext;
+    if(!mc)return;
+    try{
+      if(typeof mc.registerTool==='function'){TOOLS.forEach(function(t){mc.registerTool(t);});registered=true;}
+      else if(typeof mc.provideContext==='function'){mc.provideContext({tools:TOOLS});registered=true;}
+    }catch(e){/* draft API: a shape change must never break the page */}
+  }
+  function annotateForms(){
+    var forms=document.querySelectorAll('form');
+    for(var i=0;i<forms.length;i++){
+      var f=forms[i];
+      if(f.hasAttribute('toolname')||!f.querySelector('input[name="email"]')||!f.querySelector('textarea[name="message"]'))continue;
+      f.setAttribute('toolname','send_enquiry');
+      f.setAttribute('tooldescription','Send an enquiry to Adhiroha Yoga School (Rishikesh, India) on the visitor\\u2019s behalf. The school replies by email.');
+      var d={name:'Full name of the person enquiring',email:'Email address the school should reply to',phone:'Phone or WhatsApp number with country code (optional)',message:'The question or message for the school'};
+      for(var k in d){var el=f.querySelector('[name="'+k+'"]');if(el&&!el.hasAttribute('toolparamdescription'))el.setAttribute('toolparamdescription',d[k]);}
+    }
+  }
+  register();
+  function later(){register();annotateForms();}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',later);}else{later();}
+  window.addEventListener('load',register);
+})();
+`;
 
 export default function WebMcpTools() {
-  useEffect(() => {
-    const mc = typeof navigator !== "undefined" ? navigator.modelContext : null;
-    if (!mc) return;
-    const done = [];
-    try {
-      if (typeof mc.registerTool === "function") {
-        for (const tool of TOOLS) {
-          const handle = mc.registerTool(tool);
-          done.push(() => (handle?.unregister ? handle.unregister() : mc.unregisterTool?.(tool.name)));
-        }
-      } else if (typeof mc.provideContext === "function") {
-        mc.provideContext({ tools: TOOLS });
-      }
-    } catch {
-      /* the API is still a draft; a shape change must never break the page */
-    }
-    return () => done.forEach((undo) => { try { undo(); } catch {} });
-  }, []);
-  return null;
+  return <InlineScript code={SCRIPT} />;
 }

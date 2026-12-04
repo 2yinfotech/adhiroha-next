@@ -14,6 +14,7 @@
  * measurement while a client component decides what to do.
  */
 import { CONSENT_REGIONS, CONSENT_COOKIE } from "@/lib/consent";
+import { InlineScript } from "@/components/StaticHtml";
 
 const SCRIPT = `
 (function(){
@@ -69,5 +70,5 @@ const SCRIPT = `
 `;
 
 export default function ConsentDefaults() {
-  return <script dangerouslySetInnerHTML={{ __html: SCRIPT }} />;
+  return <InlineScript code={SCRIPT} />;
 }

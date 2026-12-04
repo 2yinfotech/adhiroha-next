@@ -5,6 +5,7 @@ import scripts from "./scripts";
 import PageScripts from "@/components/PageScripts";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema, extractFaqs, faqSchema } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 export const metadata = withOpenGraph({
   title: "Is the 500 Hour Yoga Teacher Training Worth It?",
@@ -25,7 +26,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <PageScripts code={scripts} />
     </>
   );

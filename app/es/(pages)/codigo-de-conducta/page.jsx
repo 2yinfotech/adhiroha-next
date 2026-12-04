@@ -5,6 +5,7 @@ import scripts from "../../../(en)/(main)/yoga-ashram-in-india-code-of-conduct/s
 import PageScripts from "@/components/PageScripts";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema, extractFaqs, faqSchema, SITE, hreflangFor } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 const ES = "/es/codigo-de-conducta/";
 const EN = "/yoga-ashram-in-india-code-of-conduct/";
@@ -40,7 +41,7 @@ export default function Page() {
   return (
     <div lang="es">
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <PageScripts code={scripts} />
     </div>
   );

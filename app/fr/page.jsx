@@ -11,6 +11,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import AnchorScroll from "@/components/AnchorScroll";
 import JsonLd from "@/components/JsonLd";
 import { graph, extractFaqs, faqSchema, SITE, LANGUAGE_ALTERNATES, schoolTourVideoSchema } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 export const metadata = {
   title: "Formation de professeur de yoga à Rishikesh | 200/300/500 h YTTC | Adhiroha",
@@ -49,7 +50,7 @@ export default function Page() {
         fetchPriority="high"
       />
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <StickyHeader />
       <FloatingWhatsApp />
       <AnchorScroll />

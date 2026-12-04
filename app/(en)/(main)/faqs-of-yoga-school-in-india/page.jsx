@@ -5,6 +5,7 @@ import scripts from "./scripts";
 import PageScripts from "@/components/PageScripts";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema, extractFaqs, faqSchema, hreflangFor } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 export const metadata = withOpenGraph({
   title: "FAQs | Yoga Teacher Training School in Rishikesh, India | Adhiroha",
@@ -23,7 +24,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <PageScripts code={scripts} />
     </>
   );

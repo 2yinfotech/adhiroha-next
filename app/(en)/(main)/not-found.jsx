@@ -2,6 +2,7 @@ import "./blog/[slug]/styles.css";
 import "./not-found.css";
 import { HEADER_HTML, DRAWER_HTML, FOOTER_HTML } from "@/components/chrome";
 import ArticleScripts from "@/components/ArticleScripts";
+import StaticHtml from "@/components/StaticHtml";
 
 /**
  * The site's 404. It used to be Next.js's bare "This page could not be found",
@@ -38,8 +39,8 @@ export default function NotFound() {
           height="1000"
           loading="eager"
         />
-        <div dangerouslySetInnerHTML={{ __html: HEADER_HTML }} />
-        <div dangerouslySetInnerHTML={{ __html: DRAWER_HTML }} />
+        <StaticHtml html={HEADER_HTML} />
+        <StaticHtml html={DRAWER_HTML} />
         <div className="c-hero-inner art-hero">
           <div>
             <span className="kicker">Error 404</span>
@@ -73,7 +74,7 @@ export default function NotFound() {
         </div>
       </section>
 
-      <div dangerouslySetInnerHTML={{ __html: FOOTER_HTML }} />
+      <StaticHtml html={FOOTER_HTML} />
       <ArticleScripts />
     </>
   );

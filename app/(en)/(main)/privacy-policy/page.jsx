@@ -5,6 +5,7 @@ import scripts from "./scripts";
 import PageScripts from "@/components/PageScripts";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema, hreflangFor } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 export const metadata = withOpenGraph({
   title: "Privacy Policy | Adhiroha Yoga School, Rishikesh",
@@ -21,7 +22,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <PageScripts code={scripts} />
     </>
   );

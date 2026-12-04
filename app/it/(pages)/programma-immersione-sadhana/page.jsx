@@ -5,6 +5,7 @@ import scripts from "../../../(en)/(main)/sadhana-immersion-programme/scripts";
 import PageScripts from "@/components/PageScripts";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema, courseSchema, extractFaqs, faqSchema, SITE, courseFacts, hreflangFor } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 const IT = "/it/programma-immersione-sadhana/";
 const EN = "/sadhana-immersion-programme/";
@@ -41,7 +42,7 @@ export default function Page() {
   return (
     <div lang="it">
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <PageScripts code={scripts} />
     </div>
   );

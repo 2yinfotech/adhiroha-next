@@ -28,3 +28,9 @@ Website: https://www.adhiroha.com/
 - [FAQs](https://www.adhiroha.com/faqs-of-yoga-school-in-india/)
 - [Contact](https://www.adhiroha.com/contact-us/)
 - [Blog](https://www.adhiroha.com/blogs/)
+
+## For AI agents
+- Any page as Markdown: send `Accept: text/markdown`, or fetch https://www.adhiroha.com/api/markdown/?path=/about-us/ (replace the path)
+- MCP server (read-only, Streamable HTTP, no auth): https://www.adhiroha.com/api/mcp/ — tools: list_courses, get_contact_details, get_page_markdown
+- MCP server card: https://www.adhiroha.com/.well-known/mcp/server-card.json
+- [Sitemap](https://www.adhiroha.com/sitemap.xml)

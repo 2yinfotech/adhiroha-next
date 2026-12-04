@@ -7,6 +7,7 @@ import PageScripts from "@/components/PageScripts";
 import BookingConfirmation from "@/components/BookingConfirmation";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 export const metadata = {
   title: "Booking Confirmed | Adhiroha Yoga School, Rishikesh",
@@ -49,13 +50,13 @@ export default function Page() {
           No conversion event is pushed here: GTM fires the booking tag from the
           URL on its own. */}
       <script dangerouslySetInnerHTML={{ __html: BOOKING_USER_DATA }} />
-      <div dangerouslySetInnerHTML={{ __html: BEFORE }} />
+      <StaticHtml html={BEFORE} />
       {/* Reads the booking details from the query string, so it must be client-side
           and wrapped in Suspense for static rendering. */}
       <Suspense fallback={<div style={{ minHeight: "60vh" }} />}>
         <BookingConfirmation />
       </Suspense>
-      <div dangerouslySetInnerHTML={{ __html: AFTER }} />
+      <StaticHtml html={AFTER} />
       <PageScripts code={scripts} />
     </>
   );

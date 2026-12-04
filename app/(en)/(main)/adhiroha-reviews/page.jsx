@@ -24,6 +24,7 @@ import {
   FAQS, GOOGLE_REVIEWS, GOOGLE_URL, THEMES, VIDEOS, YOGA_ALLIANCE_URL, YOUTUBE_URL,
 } from "./data";
 import { COURSE_URL, LEVEL, LEVELS, VOICES } from "../yoga-teacher-training-course-rishikesh-india/data";
+import StaticHtml from "@/components/StaticHtml";
 
 const URL = "/adhiroha-reviews/";
 const [GOOGLE, YA, TRIP] = PLATFORM_RATINGS;
@@ -117,8 +118,8 @@ export default function Page() {
             alt="Students gathered for the opening ceremony of a teacher training batch at Adhiroha, Rishikesh"
             width="1600" height="1064" loading="eager" fetchPriority="high"
           />
-          <div dangerouslySetInnerHTML={{ __html: HEADER_HTML }} />
-          <div dangerouslySetInnerHTML={{ __html: DRAWER_HTML }} />
+          <StaticHtml html={HEADER_HTML} />
+          <StaticHtml html={DRAWER_HTML} />
 
           <div className="c-hero-inner">
             <div>
@@ -425,7 +426,7 @@ export default function Page() {
         </section>
       </div>
 
-      <div dangerouslySetInnerHTML={{ __html: FOOTER_HTML }} />
+      <StaticHtml html={FOOTER_HTML} />
       <SectionNav sections={sections} />
       <PageScripts code={scripts} />
     </>

@@ -7,6 +7,7 @@ import PageScripts from "@/components/PageScripts";
 import SectionNav from "@/components/SectionNav";
 import JsonLd from "@/components/JsonLd";
 import { graph, breadcrumbSchema, courseSchema, extractFaqs, faqSchema, SITE, courseFacts, studentVideoSchemas, hreflangFor } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 const NL = "/nl/ashtanga-vinyasa-yoga-docentenopleiding-rishikesh/";
 const EN = "/ashtanga-teacher-training-course-rishikesh/";
@@ -67,7 +68,7 @@ export default function Page() {
   return (
     <div lang="nl">
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <SectionNav sections={sections} />
       <PageScripts code={scripts} />
     </div>

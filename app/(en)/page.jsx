@@ -8,6 +8,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import AnchorScroll from "@/components/AnchorScroll";
 import JsonLd from "@/components/JsonLd";
 import { graph, extractFaqs, faqSchema, LANGUAGE_ALTERNATES, schoolTourVideoSchema } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 // The title used to read "… | 200/300/500 Hr YTTC". The gap audit found the
 // homepage was ranking against its own course pages on exactly those three
@@ -40,7 +41,7 @@ export default function Page() {
         fetchPriority="high"
       />
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       {/* Same dedicated header-scroll handler the sub-pages use, so the homepage
           header reliably gets its scrolled background and hides on scroll-down
           even if the page's own inline script blob fails to run. */}

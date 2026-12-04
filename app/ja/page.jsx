@@ -12,6 +12,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import AnchorScroll from "@/components/AnchorScroll";
 import JsonLd from "@/components/JsonLd";
 import { graph, extractFaqs, faqSchema, SITE, LANGUAGE_ALTERNATES, schoolTourVideoSchema } from "@/lib/seo";
+import StaticHtml from "@/components/StaticHtml";
 
 export const metadata = {
   title: "リシケシのヨガ指導者養成コース | 200/300/500時間 YTTC、Adhiroha",
@@ -52,7 +53,7 @@ export default function Page() {
         fetchPriority="high"
       />
       <JsonLd data={pageSchema} />
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <StaticHtml html={content} />
       <StickyHeader />
       <FloatingWhatsApp />
       <AnchorScroll />
