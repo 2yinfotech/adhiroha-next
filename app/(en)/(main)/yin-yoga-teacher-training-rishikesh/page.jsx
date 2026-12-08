@@ -15,12 +15,12 @@ export const revalidate = 86400;
 const URL = "/yin-yoga-teacher-training-rishikesh/";
 const FEES = { triple: 590, double: 750, single: 890 };
 
-// Training runs the 15th to the 20th of every month (arrive 14th, leave 21st).
+// Training runs the 24th to the 29th of every month (arrive 24th, leave the 30th).
 function yinBatches(count = 12, now = new Date()) {
   const ist = new Date(now.getTime() + 330 * 60 * 1000);
   let y = ist.getUTCFullYear();
   let m = ist.getUTCMonth();
-  if (ist.getUTCDate() > 15) m += 1;
+  if (ist.getUTCDate() > 24) m += 1;
   const pad = (n) => String(n).padStart(2, "0");
   const out = [];
   for (let i = 0; i < count; i++) {
@@ -28,8 +28,8 @@ function yinBatches(count = 12, now = new Date()) {
     const sy = y + Math.floor(sm / 12);
     const smi = ((sm % 12) + 12) % 12;
     out.push({
-      startDate: `${sy}-${pad(smi + 1)}-15`,
-      endDate: `${sy}-${pad(smi + 1)}-20`,
+      startDate: `${sy}-${pad(smi + 1)}-24`,
+      endDate: `${sy}-${pad(smi + 1)}-29`,
       few: i < 2,
     });
   }
@@ -90,7 +90,7 @@ const pageSchema = () => graph(
     url: URL,
     price: FEES.triple,
     days: 6,
-    startsOnDays: [15],
+    startsOnDays: [24],
     styles: "Yin yoga, fascia and meridian theory, sequencing, props, sound bath Yin",
     batches: yinBatches(6),
   }),

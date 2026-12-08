@@ -154,3 +154,10 @@
    the rust used by a running course, so the two read as different states. */
 .bc-pill.is-soon{background:#b07d45;color:#fff;border:0;
   box-shadow:0 3px 12px rgba(40,26,12,.34)}
+
+/* Yin page layout: six day cards, four prep steps, three trips, centred video intro */
+@media(min-width:1101px){#week-arc .marc-grid{grid-template-columns:repeat(3,1fr)}#how-to-prepare .prep-steps{grid-template-columns:repeat(4,1fr)}#excursions .trip-col{display:contents}#excursions .trip-card.tall,#excursions .trip-card.shorty{height:460px}}
+#student-videos .courses-head{display:block;text-align:center;max-width:880px;margin-left:auto;margin-right:auto}
+#student-videos .courses-head .sec-h,#student-videos .courses-head .body-p,#student-videos .courses-head .lead{margin-left:auto;margin-right:auto;max-width:none}
+#student-videos .courses-head .body-p,#student-videos .courses-head .lead{margin-top:16px}
+@media(max-width:1100px){#curriculum .cur-media{position:relative!important;top:auto!important}}
