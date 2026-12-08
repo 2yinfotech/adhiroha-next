@@ -15,7 +15,7 @@ export const revalidate = 86400;
 const URL = "/yin-yoga-teacher-training-rishikesh/";
 const FEES = { triple: 590, double: 750, single: 890 };
 
-// Training runs the 24th to the 29th of every month (arrive 24th, leave the 30th).
+// Training runs the 24th to the 29th of every month (arrive 24th, leave the evening of the 29th).
 function yinBatches(count = 12, now = new Date()) {
   const ist = new Date(now.getTime() + 330 * 60 * 1000);
   let y = ist.getUTCFullYear();
